@@ -458,6 +458,10 @@ export const posters = [
     summary:
       "How molecular architecture and supramolecular organization shape semiconductor-like behaviour, compared across modified amino acids, self-assembling peptides, and Geobacter protein nanowires.",
     topics: ["Bioelectronics", "Peptide self-assembly", "Protein nanowires", "Charge transport"],
+    abstract: [
+      "Electron transfer underpins cellular respiration, photosynthesis, and extracellular microbial metabolism, and biological systems control it through specialized molecular architectures, redox-active cofactors, and intermolecular interactions. Amino acid-, peptide-, and protein-based materials can show semiconductor-like electrical and optical properties while offering sequence-specific tunability, spontaneous self-assembly, and potential biocompatibility and biodegradability.",
+      "This synthesis compares three length scales: a modified single amino acid (BNI-L-Phe), self-assembling peptides (diphenylalanine nanotubes and Fmoc-Phe-Phe hydrogels), and Geobacter protein nanowires. Across these systems, molecular packing and aromatic π-interactions influence semiconductor-like properties; aromatic recognition motifs direct ordered nanoscale assembly; nanoscale organization is associated with quantum-confined optical behaviour; and micrometre-scale protein filaments support long-range charge transport. Together, these findings support treating amino-acid composition, aromatic interactions, and self-assembly as design parameters for biological materials with tuneable electronic properties.",
+    ],
     file: "/posters/engineering-biological-semiconductors.pdf",
   },
   {
@@ -469,6 +473,10 @@ export const posters = [
     summary:
       "Tests whether coyote detections on Seattle camera traps track Carnivore Spotter community reports within 500 m and 1000 m buffers, using Poisson regression; part of the Seattle Urban Carnivore Project with Woodland Park Zoo.",
     topics: ["Urban ecology", "Camera traps", "Community science", "Poisson regression", "R"],
+    abstract: [
+      "As part of the Seattle Urban Carnivore Project, a collaboration between Woodland Park Zoo and Seattle University, this study asked whether coyote (Canis latrans) detections on camera traps across Seattle are consistent with community sighting reports submitted to Carnivore Spotter. Community reports were counted within 500 m and 1000 m buffer zones around each camera site and compared with camera-trap detections using Poisson regression, under the hypothesis that the two data sources would be positively correlated.",
+      "The hypothesis was not supported. At 500 m the 95% confidence interval (0.99–1.00) included 1, and at 1000 m the effect (95% CI 1.00–1.00) was statistically significant but too small to be meaningful. A single camera site was an outlier that drove most of the apparent positive relationship, suggesting that raw detection counts may not reflect coyote activity levels. Future work will apply occupancy models, which account for imperfect detection, and extend the comparison to raccoons, opossums, and black bears.",
+    ],
     file: "/posters/urban-wildlife-camera-traps.pdf",
     image: "/posters/urban-wildlife-camera-traps.jpg",
   },
