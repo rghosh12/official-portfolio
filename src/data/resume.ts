@@ -454,15 +454,7 @@ export const posters = [
     kind: "Poster",
     title: "Engineering Biological Semiconductors Across Molecular Scales",
     authors: "R. Ghosh",
-    context: "Senior Synthesis · Biology · Seattle University",
     year: 2026,
-    summary:
-      "How molecular architecture and supramolecular organization shape semiconductor-like behaviour, compared across modified amino acids, self-assembling peptides, and Geobacter protein nanowires.",
-    topics: ["Bioelectronics", "Peptide self-assembly", "Protein nanowires", "Charge transport"],
-    abstract: [
-      "Electron transfer underpins cellular respiration, photosynthesis, and extracellular microbial metabolism, and biological systems control it through specialized molecular architectures, redox-active cofactors, and intermolecular interactions. Amino acid-, peptide-, and protein-based materials can show semiconductor-like electrical and optical properties while offering sequence-specific tunability, spontaneous self-assembly, and potential biocompatibility and biodegradability.",
-      "This synthesis compares three length scales: a modified single amino acid (BNI-L-Phe), self-assembling peptides (diphenylalanine nanotubes and Fmoc-Phe-Phe hydrogels), and Geobacter protein nanowires. Across these systems, molecular packing and aromatic π-interactions influence semiconductor-like properties; aromatic recognition motifs direct ordered nanoscale assembly; nanoscale organization is associated with quantum-confined optical behaviour; and micrometre-scale protein filaments support long-range charge transport. Together, these findings support treating amino-acid composition, aromatic interactions, and self-assembly as design parameters for biological materials with tuneable electronic properties.",
-    ],
     file: "/posters/engineering-biological-semiconductors.pdf",
   },
   {
@@ -470,16 +462,7 @@ export const posters = [
     kind: "Abstract",
     title: "From Microbes to Minerals: Tracking Carbon Capture with Stable Isotopes",
     authors: "Prosenjit Ghosh, Arya C.F., Rupak Ghosh",
-    context: "Centre for Earth Sciences, Indian Institute of Science · Mount Carmel College, Bangalore · Seattle University",
     year: 2026,
-    summary:
-      "Stable carbon isotopes separate genuine atmospheric CO₂ capture from carbonate production across four ureolytic bacterial strains used for microbially induced calcium carbonate precipitation.",
-    topics: ["Carbon capture", "MICP", "Stable isotopes (δ¹³C)", "Ureolytic bacteria", "Bio-cementation"],
-    // Official abstract text, verbatim
-    abstract: [
-      "Can naturally occurring bacteria help combat climate change while producing sustainable building materials? Previous studies provides a strong foundation for these approach, which includes Mitchell et al. (2010), who used isotopically labelled gaseous CO₂ to investigate its incorporation into carbonate during bacterial mineralization. Authors observed a substantial variation in CO₂ sequestration among ureolytic microbial consortia, with reported values ranging from 0 to 86.4%. Huang et al. (2022) investigates carbon-isotope in carbonates to distinguish potential sources of carbon in bacterially precipitated calcium carbonate.",
-      "This study investigates the carbon sequestration potential of four strains of ureolytic bacteria using microbial-induced calcium carbonate precipitation (MICP) and stable carbon isotope analysis (Wilcox et al., 2026). By combining time-resolved measurements of calcium carbonate precipitation and chamber CO₂ concentrations with carbon isotope signatures (δ¹³C), the research distinguishes carbon derived from atmospheric CO₂, bacterial metabolism, and urea. The results reveal striking differences among bacterial strains: Sporosarcina pasteurii strain 2 exhibits the fastest carbonate precipitation, highlighting its promise for bio-cementation and eco-brick production, while Bacillus megaterium shows a stronger potential for atmospheric CO₂ uptake. The study demonstrates how stable isotopes can help distinguish carbonate production from genuine atmospheric carbon capture, offering a valuable approach to identifying microbial strains for carbon sequestration and sustainable construction. We showed that Sporosarcina pasteurii strain 2 is more suitable for bio-cementation, whereas Bacillus megaterium has greater potential for atmospheric CO₂ capture.",
-    ],
     file: "/abstracts/microbes-to-minerals.pdf",
   },
   {
@@ -487,15 +470,7 @@ export const posters = [
     kind: "Poster",
     title: "Integrating Community Wildlife Reports with Camera Trap Data of Urban Wildlife in the Greater Seattle Area",
     authors: "R. Ghosh, M. J. Jordan",
-    context: "Spring 2025 Research Showcase · Seattle University College of Science and Engineering",
     year: 2025,
-    summary:
-      "Tests whether coyote detections on Seattle camera traps track Carnivore Spotter community reports within 500 m and 1000 m buffers, using Poisson regression; part of the Seattle Urban Carnivore Project with Woodland Park Zoo.",
-    topics: ["Urban ecology", "Camera traps", "Community science", "Poisson regression", "R"],
-    abstract: [
-      "As part of the Seattle Urban Carnivore Project, a collaboration between Woodland Park Zoo and Seattle University, this study asked whether coyote (Canis latrans) detections on camera traps across Seattle are consistent with community sighting reports submitted to Carnivore Spotter. Community reports were counted within 500 m and 1000 m buffer zones around each camera site and compared with camera-trap detections using Poisson regression, under the hypothesis that the two data sources would be positively correlated.",
-      "The hypothesis was not supported. At 500 m the 95% confidence interval (0.99–1.00) included 1, and at 1000 m the effect (95% CI 1.00–1.00) was statistically significant but too small to be meaningful. A single camera site was an outlier that drove most of the apparent positive relationship, suggesting that raw detection counts may not reflect coyote activity levels. Future work will apply occupancy models, which account for imperfect detection, and extend the comparison to raccoons, opossums, and black bears.",
-    ],
     file: "/posters/urban-wildlife-camera-traps.pdf",
     image: "/posters/urban-wildlife-camera-traps.jpg",
   },
