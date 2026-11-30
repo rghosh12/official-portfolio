@@ -447,6 +447,20 @@ export const hackathonProjects = [
   },
 ] as const;
 
+/** Research posters. `file` is served from /public, so it is also the direct share link. */
+export const posters = [
+  {
+    id: "biological-semiconductors",
+    title: "Engineering Biological Semiconductors Across Molecular Scales",
+    context: "Senior Synthesis · Biology · Seattle University",
+    year: 2026,
+    summary:
+      "How molecular architecture and supramolecular organization shape semiconductor-like behaviour, compared across modified amino acids, self-assembling peptides, and Geobacter protein nanowires.",
+    topics: ["Bioelectronics", "Peptide self-assembly", "Protein nanowires", "Charge transport"],
+    file: "/posters/engineering-biological-semiconductors.pdf",
+  },
+] as const;
+
 // ----------------------------------------------------------------
 
 export const certifications = [
@@ -500,3 +514,4 @@ export type ProjectTool = {
 export type ResearchProject = (typeof researchProjects)[number];
 export type PersonalProject = (typeof personalProjects)[number];
 export type HackathonProject = (typeof hackathonProjects)[number];
+export type Poster = (typeof posters)[number];
