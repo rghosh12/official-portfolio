@@ -18,28 +18,41 @@ export function PosterList() {
       <SectionHeading title="Posters" />
 
       <ul className="flex flex-col gap-6">
-        {posters.map((poster) => (
+        {[...posters].sort((a, b) => b.year - a.year).map((poster) => (
           <li
             key={poster.id}
             className="grid gap-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
           >
-            {/* Live preview on larger screens; phones skip it (mobile browsers
-                don't reliably render PDFs inline) and use the buttons instead. */}
+            {/* Preview: a static image when the poster has one (works everywhere);
+                otherwise a live PDF preview on larger screens only, since mobile
+                browsers don't reliably render PDFs inline. */}
             <a
               href={poster.file}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open poster: ${poster.title} (PDF)`}
-              className="relative hidden sm:block overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-white aspect-[4/3] group"
+              className={`relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-white aspect-[4/3] group ${
+                "image" in poster ? "block" : "hidden sm:block"
+              }`}
               style={{ textDecoration: "none" }}
             >
-              <iframe
-                src={`${poster.file}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                title={`${poster.title} (preview)`}
-                loading="lazy"
-                tabIndex={-1}
-                className="absolute inset-0 w-full h-full pointer-events-none"
-              />
+              {"image" in poster ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={poster.image}
+                  alt={`Poster: ${poster.title}`}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-contain"
+                />
+              ) : (
+                <iframe
+                  src={`${poster.file}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+                  title={`${poster.title} (preview)`}
+                  loading="lazy"
+                  tabIndex={-1}
+                  className="absolute inset-0 w-full h-full pointer-events-none"
+                />
+              )}
               <span className="absolute inset-0 flex items-end justify-end p-3 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] text-[var(--accent-foreground)] px-3 py-1.5 label-mono">
                   Open full poster <ArrowUpRight size={12} aria-hidden="true" />
@@ -55,7 +68,8 @@ export function PosterList() {
               <h3 className="mt-2 text-lg font-medium tracking-[-0.01em] text-[var(--text)] leading-snug">
                 {poster.title}
               </h3>
-              <p className="label-mono text-[var(--muted)] mt-1.5">{poster.context}</p>
+              <p className="font-mono text-sm text-[var(--text-secondary)] mt-2">{poster.authors}</p>
+              <p className="label-mono text-[var(--muted)] mt-1">{poster.context}</p>
               <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">{poster.summary}</p>
 
               <ul className="mt-4 flex flex-wrap gap-2" aria-label="Topics">
