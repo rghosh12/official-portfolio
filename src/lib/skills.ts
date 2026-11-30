@@ -11,11 +11,14 @@ export type SkillCategory = {
 
 export const categoryLabels: Record<keyof typeof skills, string> = {
   languages: "Languages",
+  scientificComputing: "Scientific Computing & ML",
   frontend: "Frontend",
   aiDevelopment: "AI Development",
   backend: "Backend",
-  database: "Database",
+  database: "Data & Storage",
   awsServices: "AWS Services",
+  tools: "Tools",
+  labTechniques: "Lab Techniques",
 };
 
 export function resolveSkillIcon(slug: string): ResolvedIcon {

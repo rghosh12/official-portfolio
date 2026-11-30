@@ -1,8 +1,8 @@
-import { BadgeCheck, Calendar, Heart, MapPin } from "lucide-react";
+import { Award, BadgeCheck, Calendar, Heart, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "@/components/ui/Section";
 import { OrgLogo } from "@/components/ui/OrgLogo";
-import { certifications, education, volunteering } from "@/data/resume";
+import { awards, certifications, education, volunteering } from "@/data/resume";
 import { EducationDropdowns } from "@/components/sections/EducationDropdowns";
 
 export function Education() {
@@ -41,7 +41,7 @@ export function Education() {
 
                   {"minors" in edu && edu.minors.length > 0 && (
                     <p className="text-xs text-[var(--muted)] mt-1">
-                      Minor: {edu.minors.join(", ")}
+                      {edu.minors.length > 1 ? "Minors" : "Minor"}: {edu.minors.join(" & ")}
                     </p>
                   )}
                   {"honors" in edu && edu.honors.length > 0 && (
@@ -78,6 +78,34 @@ export function Education() {
           </div>
           );
         })}
+
+        <div className="group relative bg-[var(--surface-2)] border border-[var(--border)] rounded-xl p-6 hover:border-[var(--accent)] transition-colors">
+          <div className="flex items-start gap-4">
+            <div className="mt-0.5 w-9 h-9 rounded-lg bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center shrink-0">
+              <Award size={17} className="text-[var(--accent)]" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-semibold text-[var(--text)] text-base">Awards &amp; Honors</h3>
+              <ul className="mt-4 grid gap-3 md:grid-cols-2">
+                {awards.map((a) => (
+                  <li
+                    key={a.name}
+                    className="flex items-start gap-3 bg-[var(--surface)] border border-[var(--border)] rounded-lg p-4"
+                  >
+                    <Award size={16} className="text-[var(--accent)] mt-0.5 shrink-0" aria-hidden="true" />
+                    <div>
+                      <p className="text-sm font-medium text-[var(--text)]">{a.name}</p>
+                      <p className="label-mono text-[var(--accent)] mt-1">{a.detail}</p>
+                      {a.description && (
+                        <p className="text-xs text-[var(--muted)] mt-1.5 leading-relaxed">{a.description}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <div className="group relative bg-[var(--surface-2)] border border-[var(--border)] rounded-xl p-6 hover:border-[var(--accent)] transition-colors">
           <div className="flex items-start gap-4">

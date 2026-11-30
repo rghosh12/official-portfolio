@@ -1,10 +1,10 @@
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Section } from "@/components/ui/Section";
 import { OrgLogo } from "@/components/ui/OrgLogo";
 import Timeline, { type TimelineEntry } from "@/components/ui/timeline-02";
 import { experience, type Experience as ExperienceItem } from "@/data/resume";
-import { parsePeriod } from "@/lib/timeline";
+import { formatDuration, parsePeriod } from "@/lib/timeline";
 
 export function Experience() {
   const entries: TimelineEntry[] = experience.map((exp) => {
@@ -83,7 +83,7 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
             </div>
             <div className="text-left xl:text-right shrink-0 flex flex-wrap xl:block items-center gap-x-3">
               <p className="label-mono text-[var(--text-secondary)]">{exp.period}</p>
-              <p className="label-mono text-[var(--muted)] xl:mt-1">{exp.duration}</p>
+              <p className="label-mono text-[var(--muted)] xl:mt-1">{formatDuration(exp.period)}</p>
               <p className="flex items-center xl:justify-end gap-1 text-xs text-[var(--muted)] xl:mt-1">
                 <MapPin size={11} aria-hidden />
                 {exp.location}
@@ -102,6 +102,20 @@ function ExperienceCard({ exp }: { exp: ExperienceItem }) {
               </li>
             ))}
           </ul>
+
+          {"reference" in exp && exp.reference && (
+            <a
+              href={exp.reference.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-start gap-1.5 label-mono text-[var(--accent)] hover:text-[var(--text)] transition-colors"
+              style={{ textDecoration: "none" }}
+            >
+              <span className="shrink-0">Reference:</span>
+              <span className="underline decoration-[var(--border-hover)] underline-offset-2">{exp.reference.label}</span>
+              <ArrowUpRight size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </article>

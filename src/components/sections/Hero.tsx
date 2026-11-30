@@ -80,7 +80,7 @@ export function Hero() {
                   <ul className="flex flex-col gap-2.5">
                     {current.map((role) => (
                       <li key={role.id} className="font-mono text-sm leading-snug">
-                        <span className="text-[var(--text)]">{role.role.split(" — ")[0]}</span>
+                        <span className="text-[var(--text)]">{role.role}</span>
                         <span className="block text-xs text-[var(--muted)] mt-0.5">
                           {shortOrg(role.org)}
                         </span>
@@ -95,7 +95,7 @@ export function Hero() {
                 <dd className="font-mono text-sm leading-snug text-[var(--text)]">
                   {school.degree.replace("Bachelor of Science in", "B.S.")}
                   <span className="block text-xs text-[var(--muted)] mt-0.5">
-                    Minor: {school.minors.join(", ")} · {school.graduation}
+                    {school.minors.length > 1 ? "Minors" : "Minor"}: {school.minors.join(" & ")} · {school.graduation}
                   </span>
                 </dd>
               </div>
