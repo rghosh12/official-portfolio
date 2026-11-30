@@ -447,10 +447,11 @@ export const hackathonProjects = [
   },
 ] as const;
 
-/** Research posters. `file` is served from /public, so it is also the direct share link. */
+/** Research posters and abstracts. `file` is served from /public, so it is also the direct share link. */
 export const posters = [
   {
     id: "biological-semiconductors",
+    kind: "Poster",
     title: "Engineering Biological Semiconductors Across Molecular Scales",
     authors: "R. Ghosh",
     context: "Senior Synthesis · Biology · Seattle University",
@@ -465,7 +466,25 @@ export const posters = [
     file: "/posters/engineering-biological-semiconductors.pdf",
   },
   {
+    id: "microbes-to-minerals",
+    kind: "Abstract",
+    title: "From Microbes to Minerals: Tracking Carbon Capture with Stable Isotopes",
+    authors: "Prosenjit Ghosh, Arya C.F., Rupak Ghosh",
+    context: "Centre for Earth Sciences, Indian Institute of Science · Mount Carmel College, Bangalore · Seattle University",
+    year: 2026,
+    summary:
+      "Stable carbon isotopes separate genuine atmospheric CO₂ capture from carbonate production across four ureolytic bacterial strains used for microbially induced calcium carbonate precipitation.",
+    topics: ["Carbon capture", "MICP", "Stable isotopes (δ¹³C)", "Ureolytic bacteria", "Bio-cementation"],
+    // Official abstract text, verbatim
+    abstract: [
+      "Can naturally occurring bacteria help combat climate change while producing sustainable building materials? Previous studies provides a strong foundation for these approach, which includes Mitchell et al. (2010), who used isotopically labelled gaseous CO₂ to investigate its incorporation into carbonate during bacterial mineralization. Authors observed a substantial variation in CO₂ sequestration among ureolytic microbial consortia, with reported values ranging from 0 to 86.4%. Huang et al. (2022) investigates carbon-isotope in carbonates to distinguish potential sources of carbon in bacterially precipitated calcium carbonate.",
+      "This study investigates the carbon sequestration potential of four strains of ureolytic bacteria using microbial-induced calcium carbonate precipitation (MICP) and stable carbon isotope analysis (Wilcox et al., 2026). By combining time-resolved measurements of calcium carbonate precipitation and chamber CO₂ concentrations with carbon isotope signatures (δ¹³C), the research distinguishes carbon derived from atmospheric CO₂, bacterial metabolism, and urea. The results reveal striking differences among bacterial strains: Sporosarcina pasteurii strain 2 exhibits the fastest carbonate precipitation, highlighting its promise for bio-cementation and eco-brick production, while Bacillus megaterium shows a stronger potential for atmospheric CO₂ uptake. The study demonstrates how stable isotopes can help distinguish carbonate production from genuine atmospheric carbon capture, offering a valuable approach to identifying microbial strains for carbon sequestration and sustainable construction. We showed that Sporosarcina pasteurii strain 2 is more suitable for bio-cementation, whereas Bacillus megaterium has greater potential for atmospheric CO₂ capture.",
+    ],
+    file: "/abstracts/microbes-to-minerals.pdf",
+  },
+  {
     id: "urban-wildlife-camera-traps",
+    kind: "Poster",
     title: "Integrating Community Wildlife Reports with Camera Trap Data of Urban Wildlife in the Greater Seattle Area",
     authors: "R. Ghosh, M. J. Jordan",
     context: "Spring 2025 Research Showcase · Seattle University College of Science and Engineering",
