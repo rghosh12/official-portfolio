@@ -20,6 +20,7 @@ import {
 } from "@/data/resume";
 import { resolveSkillIcon } from "@/lib/skills";
 import { yearIn } from "@/lib/timeline";
+import { PosterList } from "@/components/sections/PosterList";
 
 type ProjectLink = { href: string; label: string; kind: "link" | "github" };
 
@@ -127,6 +128,7 @@ export function Projects() {
         noun={{ one: "project", many: "projects" }}
         label="Projects timeline"
       />
+      <PosterList />
     </Section>
   );
 }
