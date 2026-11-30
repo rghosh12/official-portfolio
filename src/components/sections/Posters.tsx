@@ -8,7 +8,7 @@ import { posters, type Poster } from "@/data/resume";
 const SITE = "rupakghosh.dev";
 
 /**
- * Posters & Abstracts page. Each poster has:
+ * Posters & Abstracts page. Each entry (poster or abstract) has:
  * - a direct PDF link (/posters/<file>.pdf, served from /public)
  * - an anchor on this page (/posters#<id>) that opens straight to its abstract
  */
@@ -20,7 +20,7 @@ export function Posters() {
       <SectionHeading title="Posters & Abstracts" />
 
       {/* Quick index */}
-      <nav aria-label="Posters" className="mb-10">
+      <nav aria-label="Posters and abstracts" className="mb-10">
         <ol className="flex flex-col divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {list.map((p, i) => (
             <li key={p.id}>
@@ -31,6 +31,7 @@ export function Posters() {
               >
                 <span className="label-mono text-[var(--muted)] shrink-0">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1 text-sm sm:text-base">{p.title}</span>
+                <span className="label-mono text-[var(--muted-dark)] shrink-0 hidden sm:inline">{p.kind}</span>
                 <span className="label-mono text-[var(--muted)] shrink-0">{p.year}</span>
               </a>
             </li>
@@ -63,7 +64,7 @@ function PosterArticle({ poster }: { poster: Poster }) {
           href={poster.file}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open poster: ${poster.title} (PDF)`}
+          aria-label={`Open ${poster.kind.toLowerCase()}: ${poster.title} (PDF)`}
           className={`relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-white aspect-[4/3] group ${
             hasImage ? "block" : "hidden sm:block"
           }`}
@@ -88,7 +89,7 @@ function PosterArticle({ poster }: { poster: Poster }) {
           )}
           <span className="absolute inset-0 flex items-end justify-end p-3 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] text-[var(--accent-foreground)] px-3 py-1.5 label-mono">
-              Open full poster <ArrowUpRight size={12} aria-hidden="true" />
+              Open full {poster.kind.toLowerCase()} <ArrowUpRight size={12} aria-hidden="true" />
             </span>
           </span>
         </a>
@@ -96,7 +97,7 @@ function PosterArticle({ poster }: { poster: Poster }) {
         <div className="flex flex-col">
           <span className="inline-flex items-center gap-2 label-mono text-[var(--muted)]">
             <FileText size={13} className="text-[var(--accent)]" aria-hidden="true" />
-            Poster · {poster.year}
+            {poster.kind} · {poster.year}
           </span>
           <h3
             id={`${poster.id}-title`}
@@ -122,7 +123,7 @@ function PosterArticle({ poster }: { poster: Poster }) {
             <InteractiveHoverLink
               href={poster.file}
               external
-              text="View poster"
+              text={`View ${poster.kind.toLowerCase()}`}
               variant="primary"
               trailingIcon={<ArrowUpRight size={16} aria-hidden="true" />}
             />
