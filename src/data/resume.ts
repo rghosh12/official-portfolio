@@ -452,12 +452,25 @@ export const posters = [
   {
     id: "biological-semiconductors",
     title: "Engineering Biological Semiconductors Across Molecular Scales",
+    authors: "R. Ghosh",
     context: "Senior Synthesis · Biology · Seattle University",
     year: 2026,
     summary:
       "How molecular architecture and supramolecular organization shape semiconductor-like behaviour, compared across modified amino acids, self-assembling peptides, and Geobacter protein nanowires.",
     topics: ["Bioelectronics", "Peptide self-assembly", "Protein nanowires", "Charge transport"],
     file: "/posters/engineering-biological-semiconductors.pdf",
+  },
+  {
+    id: "urban-wildlife-camera-traps",
+    title: "Integrating Community Wildlife Reports with Camera Trap Data of Urban Wildlife in the Greater Seattle Area",
+    authors: "R. Ghosh, M. J. Jordan",
+    context: "Spring 2025 Research Showcase · Seattle University College of Science and Engineering",
+    year: 2025,
+    summary:
+      "Tests whether coyote detections on Seattle camera traps track Carnivore Spotter community reports within 500 m and 1000 m buffers, using Poisson regression; part of the Seattle Urban Carnivore Project with Woodland Park Zoo.",
+    topics: ["Urban ecology", "Camera traps", "Community science", "Poisson regression", "R"],
+    file: "/posters/urban-wildlife-camera-traps.pdf",
+    image: "/posters/urban-wildlife-camera-traps.jpg",
   },
 ] as const;
 
