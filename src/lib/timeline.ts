@@ -30,3 +30,14 @@ export function yearIn(text: string): number | null {
   const m = text.match(/\b(19|20)\d{2}\b/);
   return m ? Number(m[0]) : null;
 }
+
+/** Inclusive month span as "N months" / "N yr M mos", e.g. Jun–Sep → "4 months". */
+export function formatDuration(period: string): string {
+  const { start, end } = parsePeriod(period);
+  const months = Math.max(1, (end.year - start.year) * 12 + (end.month - start.month) + 1);
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  if (y === 0) return `${m} ${m === 1 ? "month" : "months"}`;
+  if (m === 0) return `${y} ${y === 1 ? "yr" : "yrs"}`;
+  return `${y} ${y === 1 ? "yr" : "yrs"} ${m} ${m === 1 ? "mo" : "mos"}`;
+}
