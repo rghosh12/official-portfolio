@@ -20,7 +20,7 @@ import {
 } from "@/data/resume";
 import { resolveSkillIcon } from "@/lib/skills";
 import { yearIn } from "@/lib/timeline";
-import { PosterList } from "@/components/sections/PosterList";
+import Link from "next/link";
 
 type ProjectLink = { href: string; label: string; kind: "link" | "github" };
 
@@ -122,13 +122,22 @@ export function Projects() {
 
   return (
     <Section id="projects" className="pb-8 md:pb-10">
-      <SectionHeading title="Projects" />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading title="Projects" />
+        <Link
+          href="/posters"
+          className="box-btn mb-10"
+          style={{ textDecoration: "none" }}
+        >
+          Posters &amp; Abstracts
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
+      </div>
       <Timeline
         entries={entries}
         noun={{ one: "project", many: "projects" }}
         label="Projects timeline"
       />
-      <PosterList />
     </Section>
   );
 }
