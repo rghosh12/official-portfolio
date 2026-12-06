@@ -1,2 +1,2 @@
-/** sessionStorage key marking that the intro has played this session. */
-export const INTRO_SEEN_KEY = "rg-intro-seen";
+/** sessionStorage key: the intro film has been seen (or skipped) this session. */
+export const FILM_SEEN_KEY = "rg-film-seen";
