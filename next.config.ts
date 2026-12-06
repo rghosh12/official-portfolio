@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Posters and abstracts now live in the Projects gallery.
+  async redirects() {
+    return [{ source: "/posters", destination: "/projects", permanent: true }];
+  },
 };
 
 export default nextConfig;
