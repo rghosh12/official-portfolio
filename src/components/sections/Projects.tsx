@@ -172,9 +172,6 @@ function ProjectEntry({ project: p }: { project: ProjectView }) {
         </p>
       )}
 
-      {p.impact && (
-        <p className="text-sm text-[var(--accent-light)] mt-4 leading-relaxed">{p.impact}</p>
-      )}
 
       {p.bullets && p.bullets.length > 0 && (
         <ul className="flex flex-col gap-2 mt-3">

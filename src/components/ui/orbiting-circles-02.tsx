@@ -19,6 +19,8 @@ export interface OrbitIcon {
   node: React.ReactNode;
   /** Start angle in degrees; omit to spread icons evenly. */
   angle?: number;
+  /** Stable key passed to `onSelect` when the icon is clicked. */
+  id?: string;
 }
 
 export interface Orbit {
@@ -36,13 +38,15 @@ interface OrbitingCirclesGlobeProps {
   /** Content placed on the globe (e.g. a logo). */
   center?: React.ReactNode;
   className?: string;
+  /** Makes each icon a button; called with the icon's `id` (or label). */
+  onSelect?: (id: string) => void;
 }
 
-export default function OrbitingCirclesGlobe({ orbits, center, className }: OrbitingCirclesGlobeProps) {
+export default function OrbitingCirclesGlobe({ orbits, center, className, onSelect }: OrbitingCirclesGlobeProps) {
   return (
     <div
-      aria-hidden="true"
-      className={`relative w-full h-[27.5rem] md:h-[40rem] overflow-hidden flex justify-center ${className ?? ""}`}
+      aria-hidden={onSelect ? undefined : true}
+      className={`orbit-globe relative w-full h-[27.5rem] md:h-[40rem] overflow-hidden flex justify-center ${className ?? ""}`}
     >
       {/* Centre particle globe, half below the bottom edge */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 aspect-square pointer-events-none w-[18.75rem] md:w-[36.25rem] z-10">
@@ -83,18 +87,32 @@ export default function OrbitingCirclesGlobe({ orbits, center, className }: Orbi
                   } as React.CSSProperties
                 }
               >
-                <div
-                  title={iconData.label}
-                  className="w-12 h-12 md:w-14 md:h-14 p-2.5 md:p-3 flex items-center justify-center border border-[var(--border-hover)] rounded-full bg-[#F4F6EC] shadow-sm -mt-6 md:-mt-7 relative z-10"
-                  style={
-                    {
-                      "--counter-offset": `${-iconData.angle}deg`,
-                      animation: `${counterAnim} ${orbit.duration}s linear infinite`,
-                    } as React.CSSProperties
-                  }
-                >
-                  {iconData.node}
-                </div>
+                {(() => {
+                  const Tag = onSelect ? "button" : "div";
+                  return (
+                    <Tag
+                      {...(onSelect
+                        ? {
+                            type: "button" as const,
+                            "aria-label": iconData.label,
+                            onClick: () => onSelect(iconData.id ?? iconData.label),
+                          }
+                        : {})}
+                      title={iconData.label}
+                      className={`orbit-icon w-12 h-12 md:w-14 md:h-14 p-2.5 md:p-3 flex items-center justify-center border border-[var(--border-hover)] rounded-full bg-[#F4F6EC] shadow-sm -mt-6 md:-mt-7 relative z-10${
+                        onSelect ? " cursor-pointer" : ""
+                      }`}
+                      style={
+                        {
+                          "--counter-offset": `${-iconData.angle}deg`,
+                          animation: `${counterAnim} ${orbit.duration}s linear infinite`,
+                        } as React.CSSProperties
+                      }
+                    >
+                      {iconData.node}
+                    </Tag>
+                  );
+                })()}
               </div>
             ))}
           </div>
