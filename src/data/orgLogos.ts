@@ -4,7 +4,8 @@ export type OrgLogoKey =
   | "seattle-university"
   | "navkis"
   | "iisc"
-  | "equilibrium-earth";
+  | "equilibrium-earth"
+  | "revealdx";
 
 export type OrgLogoMeta = {
   src: string;
@@ -52,6 +53,13 @@ export const orgLogoMeta: Record<OrgLogoKey, OrgLogoMeta> = {
     fit: "contain",
     padding: "p-2",
   },
+  revealdx: {
+    src: "/logos/revealdx.png",
+    alt: "RevealDx",
+    monogram: "RD",
+    fit: "contain",
+    padding: "p-1",
+  },
 };
 
 export function resolveOrgLogoKey(org: string): OrgLogoKey | null {
@@ -62,6 +70,9 @@ export function resolveOrgLogoKey(org: string): OrgLogoKey | null {
     normalized.includes("cockrell")
   ) {
     return "ut-austin";
+  }
+  if (normalized.includes("revealdx")) {
+    return "revealdx";
   }
   if (normalized.includes("seattle university")) {
     return "seattle-university";

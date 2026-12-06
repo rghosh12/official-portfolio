@@ -166,22 +166,6 @@ export const experience = [
     },
   },
   {
-    id: "aws-cloud-captain",
-    org: "AWS Student Builder Group, Seattle University",
-    website: "https://www.seattleu.edu/",
-    role: "Cloud Captain",
-    period: "September 2026 – Present",
-    location: "Seattle, WA",
-    type: "Leadership",
-    current: true,
-    bullets: [
-      "Lead the club team toward a year-long, club-wide build project",
-      "Organize 10 events per quarter that give students access to AWS cloud services and the skills to use them",
-    ],
-    pi: null,
-    collaborators: null,
-  },
-  {
     id: "su-it",
     org: "Seattle University",
     website: "https://www.seattleu.edu/office-directory/information-technology-services/",
@@ -218,23 +202,6 @@ export const experience = [
       label: "Jammed interconnected bilayer emulsions as 3D-printable biological tissue mimics — Nature Materials",
       href: "https://www.nature.com/articles/s41563-026-02679-3",
     },
-  },
-  {
-    id: "aws-head-of-operations",
-    org: "AWS Student Builder Group, Seattle University",
-    website: "https://www.seattleu.edu/",
-    role: "Head of Operations",
-    period: "March 2026 – September 2026",
-    location: "Seattle, WA",
-    type: "Leadership",
-    current: false,
-    bullets: [
-      "Led operations for an 80+ member technical student organization",
-      "Co-organized a Seattle University × University of Washington × AWS hackathon with 250 applicants and 100 participants",
-      "Coordinated technical workshops, speaker events, logistics, stakeholder communication, and cross-campus programming",
-    ],
-    pi: null,
-    collaborators: null,
   },
   {
     id: "su-front-desk",
@@ -638,6 +605,11 @@ export const certifications = [
 // ----------------------------------------------------------------
 
 export const volunteering = [
+  {
+    role: "Head of Operations",
+    org: "AWS Student Builder Group",
+    dept: "Seattle University",
+  },
   {
     role: "Student Mentor",
     org: "University Honors",
