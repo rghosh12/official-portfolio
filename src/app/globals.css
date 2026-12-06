@@ -930,3 +930,63 @@ section {
   box-shadow: 0 0 0 2px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
   outline: none;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   SKY: the intro film's sky, carried behind every page
+   ═══════════════════════════════════════════════════════════ */
+.sky {
+  --sky-top: #10151c;
+  --sky-mid: #171d26;
+  --sky-low: #262530;
+  --cloud-far: url("/sky/clouds-far-dusk.webp");
+  --cloud-near: url("/sky/clouds-near-dusk.webp");
+  --cloud-opacity: 0.8;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%);
+}
+[data-theme="light"] .sky {
+  --sky-top: #d6e0ea;
+  --sky-mid: #e6eaee;
+  --sky-low: #f2e6df;
+  --cloud-far: url("/sky/clouds-far-day.webp");
+  --cloud-near: url("/sky/clouds-near-day.webp");
+  --cloud-opacity: 0.9;
+}
+/* Each band is two tiles wide and slides one tile's width, so the loop is seamless.
+   Tile width = band height × 2048/880. */
+.sky-band {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  opacity: var(--cloud-opacity);
+  will-change: transform;
+}
+.sky-band--far {
+  --h: 78svh;
+  height: var(--h);
+  width: calc(var(--h) * 2048 / 880 * 2);
+  bottom: 6svh;
+  background-image: var(--cloud-far);
+  animation: sky-drift 260s linear infinite;
+}
+.sky-band--near {
+  --h: 62svh;
+  height: var(--h);
+  width: calc(var(--h) * 2048 / 880 * 2);
+  bottom: -10svh;
+  background-image: var(--cloud-near);
+  animation: sky-drift 150s linear infinite;
+  animation-delay: -40s;
+}
+@keyframes sky-drift {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-band { animation: none; }
+}
