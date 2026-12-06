@@ -933,60 +933,119 @@ section {
 
 /* ═══════════════════════════════════════════════════════════
    SKY: the intro film's sky, carried behind every page
+   Dark: a sea of cloud under a dusk horizon. Light: sunlit cumulus.
+   Photos: Unsplash (Unsplash License), self-hosted in /public/sky.
    ═══════════════════════════════════════════════════════════ */
 .sky {
-  --sky-top: #10151c;
-  --sky-mid: #171d26;
-  --sky-low: #262530;
-  --cloud-far: url("/sky/clouds-far-dusk.webp");
-  --cloud-near: url("/sky/clouds-near-dusk.webp");
-  --cloud-opacity: 0.8;
+  --sky-photo: url("/sky/dusk.webp");
+  --sky-pos: 50% 62%;
+  --sky-base: #121821;
+  /* where the light comes from, as a point on the screen */
+  --sun-x: 74%;
+  --sun-y: 40%;
+  --sun: 255 170 110;
+  --sun-strength: 0.55;
+  --ray-strength: 0.1;
+  --scrim: linear-gradient(180deg, rgb(10 14 20 / 0.62) 0%, rgb(10 14 20 / 0.5) 38%, rgb(10 14 20 / 0.6) 62%, rgb(10 14 20 / 0.72) 100%);
+  --mist-filter: none;
+  --mist-opacity: 0.55;
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%);
+  background: var(--sky-base);
 }
 [data-theme="light"] .sky {
-  --sky-top: #d6e0ea;
-  --sky-mid: #e6eaee;
-  --sky-low: #f2e6df;
-  --cloud-far: url("/sky/clouds-far-day.webp");
-  --cloud-near: url("/sky/clouds-near-day.webp");
-  --cloud-opacity: 0.9;
+  --sky-photo: url("/sky/day.webp");
+  --sky-pos: 50% 45%;
+  --sky-base: #dfe6ee;
+  --sun-x: 78%;
+  --sun-y: 12%;
+  --sun: 255 236 205;
+  --sun-strength: 0.7;
+  --ray-strength: 0.16;
+  --scrim: linear-gradient(180deg, rgb(250 249 247 / 0.5) 0%, rgb(250 249 247 / 0.38) 40%, rgb(250 249 247 / 0.5) 100%);
+  --mist-filter: brightness(1.9) saturate(0.6);
+  --mist-opacity: 0.35;
 }
-/* Each band is two tiles wide and slides one tile's width, so the loop is seamless.
-   Tile width = band height × 2048/880. */
-.sky-band {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background-repeat: repeat-x;
-  background-size: auto 100%;
-  opacity: var(--cloud-opacity);
+@media (max-width: 900px) {
+  .sky { --sky-photo: url("/sky/dusk-sm.webp"); }
+  [data-theme="light"] .sky { --sky-photo: url("/sky/day-sm.webp"); }
+}
+.sky > * { position: absolute; }
+
+/* The photo breathes: a slow push in and a little drift, as if still flying. */
+.sky-photo {
+  inset: -4%;
+  background: var(--sky-photo) var(--sky-pos) / cover no-repeat;
+  animation: sky-push 70s ease-in-out infinite alternate;
   will-change: transform;
 }
-.sky-band--far {
-  --h: 78svh;
-  height: var(--h);
-  width: calc(var(--h) * 2048 / 880 * 2);
-  bottom: 6svh;
-  background-image: var(--cloud-far);
-  animation: sky-drift 260s linear infinite;
+@keyframes sky-push {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.07) translate3d(-1.5%, -1%, 0); }
 }
-.sky-band--near {
-  --h: 62svh;
+
+/* Light from the sun: a soft bloom that swells and settles. */
+.sky-glow {
+  inset: 0;
+  background: radial-gradient(circle at var(--sun-x) var(--sun-y), rgb(var(--sun) / 0.9) 0, rgb(var(--sun) / 0.35) 9%, rgb(var(--sun) / 0.08) 32%, transparent 58%);
+  mix-blend-mode: screen;
+  opacity: var(--sun-strength);
+  animation: sky-breathe 14s ease-in-out infinite alternate;
+}
+@keyframes sky-breathe {
+  from { opacity: calc(var(--sun-strength) * 0.75); }
+  to { opacity: var(--sun-strength); }
+}
+
+/* Crepuscular rays fanning out from the sun, turning very slowly. */
+.sky-rays {
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg at var(--sun-x) var(--sun-y),
+    rgb(var(--sun) / 0.9) 0deg 1.6deg,
+    transparent 3.2deg 8deg,
+    rgb(var(--sun) / 0.55) 9deg 10deg,
+    transparent 12deg 17deg
+  );
+  -webkit-mask-image: radial-gradient(circle at var(--sun-x) var(--sun-y), #000 0, rgb(0 0 0 / 0.5) 22%, transparent 60%);
+  mask-image: radial-gradient(circle at var(--sun-x) var(--sun-y), #000 0, rgb(0 0 0 / 0.5) 22%, transparent 60%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  opacity: var(--ray-strength);
+  transform-origin: var(--sun-x) var(--sun-y);
+  animation: sky-rays 120s ease-in-out infinite alternate;
+}
+@keyframes sky-rays {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* Low mist sliding across the cloud sea; two tiles wide, slides one tile. */
+.sky-mist {
+  --h: 42svh;
+  left: 0;
+  bottom: 4svh;
   height: var(--h);
-  width: calc(var(--h) * 2048 / 880 * 2);
-  bottom: -10svh;
-  background-image: var(--cloud-near);
-  animation: sky-drift 150s linear infinite;
-  animation-delay: -40s;
+  width: calc(var(--h) * 2400 / 520 * 2);
+  background: url("/sky/dusk-mist.webp") 0 0 / auto 100% repeat-x;
+  filter: var(--mist-filter);
+  opacity: var(--mist-opacity);
+  animation: sky-drift 140s linear infinite;
+  will-change: transform;
 }
 @keyframes sky-drift {
   to { transform: translate3d(-50%, 0, 0); }
 }
+
+/* Keeps type readable over the picture. */
+.sky-scrim {
+  inset: 0;
+  background: var(--scrim);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sky-band { animation: none; }
+  .sky > * { animation: none !important; }
 }
