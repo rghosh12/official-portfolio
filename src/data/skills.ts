@@ -1,13 +1,8 @@
 export const skills = {
   languages: [
-    { name: "Java", icon: "", image: "/logos/java.png", website: "https://dev.java/" },
     { name: "Python", icon: "python", website: "https://www.python.org/" },
-    { name: "JavaScript", icon: "javascript", website: "https://tc39.es/ecma262/" },
-    { name: "Swift", icon: "swift", website: "https://www.swift.org/" },
     { name: "HTML", icon: "html5", website: "https://html.spec.whatwg.org/" },
-    { name: "TypeScript", icon: "typescript", website: "https://www.typescriptlang.org/" },
     { name: "R", icon: "r", website: "https://www.r-project.org/" },
-    { name: "Fortran", icon: "", image: "/logos/fortran.png", website: "https://fortran-lang.org/" },
   ],
   scientificComputing: [
     { name: "NumPy", icon: "numpy", website: "https://numpy.org/" },
